@@ -1,0 +1,22 @@
+# Compiled Windows interop binaries (built on demand by windows/update_earth.ps1)
+*.dll
+*.pdb
+
+# Runtime logs & status telemetry
+logs/
+*.log
+*.log.*
+*.json
+
+# Staging & temporary artifacts
+.run_*/
+*.candidate.*
+*.tmp
+*.tmp.*
+*.bak
+
+# OS & editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
