@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Live Earth Login Refresh
+Comment=Reuse the newest shared Live Earth image after Plasma login
+Exec=/usr/bin/bash -c "sleep 5; /home/mike/.local/bin/update_earth.sh -Login"
+OnlyShowIn=KDE;
+Terminal=false
+StartupNotify=false
+X-KDE-autostart-after=panel

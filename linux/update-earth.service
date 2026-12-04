@@ -1,0 +1,6 @@
+[Unit]
+Description=Update NOAA Live Earth wallpaper
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/update_earth.sh

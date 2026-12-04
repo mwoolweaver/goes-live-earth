@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch for Plasma Login Manager Live Earth refresh requests
+
+[Path]
+PathChanged=/home/mike/.local/state/live-earth/plm-refresh
+Unit=plm-live-earth-refresh.service
+
+[Install]
+WantedBy=multi-user.target

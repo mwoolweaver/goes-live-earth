@@ -1,0 +1,10 @@
+[Unit]
+Description=Update NOAA Live Earth wallpaper every 10 minutes
+
+[Timer]
+OnCalendar=*-*-* *:06,16,26,36,46,56:19
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

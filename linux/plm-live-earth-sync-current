@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+
+MARKER="/home/mike/.local/state/live-earth/plm-refresh"
+SOURCE_DIR="/mnt/Stuuff/Live Earth/.links/rawhide"
+
+DEST_DIR="/var/lib/plasmalogin"
+DEST="$DEST_DIR/live-earth.png"
+
+if [ ! -f "$MARKER" ] || [ -L "$MARKER" ]; then
+    echo "[!] PLM refresh marker is missing or invalid: $MARKER" >&2
+    exit 1
+fi
+
+IFS= read -r SOURCE_NAME < "$MARKER"
+SOURCE_NAME="${SOURCE_NAME%$'\r'}"
+
+if [[ ! "$SOURCE_NAME" =~ ^right_[0-9]+\.png$ ]]; then
+    echo "[!] Invalid PLM refresh marker contents: $SOURCE_NAME" >&2
+    exit 1
+fi
+
+SOURCE="$SOURCE_DIR/$SOURCE_NAME"
+
+if [ ! -f "$SOURCE" ] || [ -L "$SOURCE" ]; then
+    echo "[!] PLM source image is missing or invalid: $SOURCE" >&2
+    exit 1
+fi
+
+SOURCE_REAL="$(realpath -e -- "$SOURCE")"
+
+case "$SOURCE_REAL" in
+    "$SOURCE_DIR"/right_[0-9]*.png)
+        ;;
+    *)
+        echo "[!] PLM source resolved outside the allowed directory: $SOURCE_REAL" >&2
+        exit 1
+        ;;
+esac
+
+if ! /usr/bin/magick identify "$SOURCE_REAL" >/dev/null 2>&1; then
+    echo "[!] PLM source image is not a valid readable image: $SOURCE_REAL" >&2
+    exit 1
+fi
+
+mkdir -p "$DEST_DIR"
+
+TEMP="$(mktemp "$DEST_DIR/.live-earth.XXXXXXXX.png")"
+
+cleanup() {
+    rm -f -- "$TEMP"
+}
+trap cleanup EXIT
+
+install \
+    -o plasmalogin \
+    -g plasmalogin \
+    -m 0644 \
+    "$SOURCE_REAL" \
+    "$TEMP"
+
+restorecon -F "$TEMP" >/dev/null 2>&1 || true
+
+mv -f -- "$TEMP" "$DEST"
+TEMP=""
+
+restorecon -F "$DEST" >/dev/null 2>&1 || true
+
+trap - EXIT
+
+echo "[+] PLM Live Earth wallpaper refreshed from:"
+echo "    $SOURCE_REAL"
+echo "[+] Installed as:"
+echo "    $DEST"

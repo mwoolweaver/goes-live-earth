@@ -1,0 +1,7 @@
+[Unit]
+Description=Refresh Plasma Login Manager Live Earth wallpaper
+RequiresMountsFor=/mnt/Stuuff
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/plm-live-earth-sync-current
