@@ -29,15 +29,15 @@ Install or verify required Fedora packages:
 2. Install the user script, systemd units, and KDE login autostart entry:
 
        install -Dm755 update_earth.sh ~/.local/bin/update_earth.sh
-       install -Dm644 systemd/user/update-earth.service systemd/user/update-earth.timer -t ~/.config/systemd/user/
-       install -Dm644 autostart/live-earth-login.desktop ~/.config/autostart/live-earth-login.desktop
+       install -Dm644 update-earth.service update-earth.timer -t ~/.config/systemd/user/
+       install -Dm644 live-earth-login.desktop ~/.config/autostart/live-earth-login.desktop
        systemctl --user daemon-reload
        systemctl --user enable --now update-earth.timer
 
 3. Install the system-level PLM watcher and sync helper:
 
        sudo install -Dm755 plm-live-earth-sync-current /usr/local/sbin/plm-live-earth-sync-current
-       sudo install -Dm644 systemd/system/plm-live-earth-refresh.path systemd/system/plm-live-earth-refresh.service -t /etc/systemd/system/
+       sudo install -Dm644 plm-live-earth-refresh.path plm-live-earth-refresh.service -t /etc/systemd/system/
        sudo systemctl daemon-reload
        sudo systemctl enable --now plm-live-earth-refresh.path
 
